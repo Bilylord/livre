@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#d4a5a5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Réflexions du Cœur - Un voyage vers la compréhension</title>
+    <meta name="description" content="Un livre numérique de réflexions romantiques et matures">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+<body>
+    <!-- Particules d'ambiance -->
+    <div id="particles-container" class="particles-container"></div>
+    
+    <!-- Navigation mobile -->
+    <nav class="mobile-navigation" role="navigation" aria-label="Navigation mobile">
+        <div class="nav-header">
+            <div class="progress-indicator">
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <span class="page-counter">1 / 6</span>
+            </div>
+        </div>
+        
+        <div class="nav-controls">
+            <button class="nav-btn prev-btn" aria-label="Page précédente" tabindex="0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </button>
+            
+            <button class="menu-btn" aria-label="Menu des chapitres" tabindex="0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12h18M3 6h18M3 18h18"/>
+                </svg>
+            </button>
+            
+            <button class="nav-btn next-btn" aria-label="Page suivante" tabindex="0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Menu des chapitres mobile -->
+    <div class="mobile-chapters-menu" role="dialog" aria-label="Menu des chapitres" hidden>
+        <div class="menu-overlay"></div>
+        <div class="menu-content">
+            <div class="menu-header">
+                <h3>Chapitres</h3>
+                <button class="close-menu-btn" aria-label="Fermer le menu">×</button>
+            </div>
+            <div class="chapters-list">
+                <button class="chapter-btn" data-page="0">
+                    <span class="chapter-number">01</span>
+                    <span class="chapter-title">Avant-propos</span>
+                </button>
+                <button class="chapter-btn" data-page="1">
+                    <span class="chapter-number">02</span>
+                    <span class="chapter-title">Mes Erreurs</span>
+                </button>
+                <button class="chapter-btn" data-page="2">
+                    <span class="chapter-number">03</span>
+                    <span class="chapter-title">Mes Apprentissages</span>
+                </button>
+                <button class="chapter-btn" data-page="3">
+                    <span class="chapter-number">04</span>
+                    <span class="chapter-title">Ta Paix</span>
+                </button>
+                <button class="chapter-btn" data-page="4">
+                    <span class="chapter-number">05</span>
+                    <span class="chapter-title">Gratitude</span>
+                </button>
+                <button class="chapter-btn" data-page="5">
+                    <span class="chapter-number">06</span>
+                    <span class="chapter-title">Épilogue</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Conteneur principal mobile -->
+    <main class="mobile-book-container" role="main">
+        <div class="mobile-book-wrapper">
+            <!-- Page de couverture -->
+            <section class="mobile-book-page cover-page active" data-page="0" role="region" aria-label="Page de couverture">
+                <div class="page-content">
+                    <div class="cover-content">
+                        <div class="title-container">
+                            <h1 class="main-title">Réflexions du Cœur</h1>
+                            <p class="subtitle">Un voyage vers la compréhension</p>
+                        </div>
+                        <div class="cover-decoration">
+                            <div class="floating-hearts">
+                                <span class="heart">♥</span>
+                                <span class="heart">♥</span>
+                                <span class="heart">♥</span>
+                            </div>
+                        </div>
+                        <div class="cover-quote">
+                            <blockquote>
+                                "L'amour véritable respecte la liberté de l'autre"
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Avant-propos -->
+            <section class="mobile-book-page" data-page="1" role="region" aria-label="Avant-propos">
+                <div class="page-content">
+                    <div class="page-header">
+                        <h2>Avant-propos</h2>
+                        <div class="page-accent"></div>
+                    </div>
+                    <div class="page-text">
+                        <h3 class="chapter-subtitle">Le courage de regarder en arrière</h3>
+                        <p class="opening-text">
+                            Il y a des moments dans la vie où nous devons nous arrêter, respirer profondément, 
+                            et regarder le chemin parcouru avec des yeux nouveaux. Ces dernier temps
+                            ont été pour moi une leçon d'humilité, un apprentissage douloureux mais nécessaire.
+                        </p>
+                        <div class="highlighted-quote">
+                            <blockquote>
+                                "La sagesse commence par la reconnaissance de nos propres erreurs, 
+                                et l'amour véritable grandit dans le respect de l'autre."
+                            </blockquote>
+                        </div>
+                        <p>
+                            Ce livre n'est pas une tentative de revivre le passé, mais plutôt un témoignage 
+                            de croissance, une reconnaissance sincère de mes erreurs, et surtout, 
+                            un respect profond pour ton besoin de paix.
+                        </p>
+                        <p class="closing-thought">
+                            Chaque page qui suit a été écrite avec le ♥ sur la main, dans l'espoir 
+                            non pas de changer le présent, mais de t'honorer pour ce que tu as été dans ma vie.
+                        </p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Mes Erreurs -->
+            <section class="mobile-book-page" data-page="2" role="region" aria-label="Mes Erreurs">
+                <div class="page-content">
+                    <div class="page-header">
+                        <h2>Mes Erreurs</h2>
+                        <div class="page-accent"></div>
+                    </div>
+                    <div class="page-text">
+                        <h3 class="chapter-subtitle">L'art difficile de regarder ses fautes</h3>
+                        <p class="opening-text">
+                            L'impatience. Ce mot résonne encore dans mon esprit comme un écho douloureux. 
+                            J'ai voulu forcer le temps, précipiter les choses, comme si l'amour pouvait être 
+                            conquis par l'urgence plutôt que cultivé dans la patience.
+                        </p>
+                        <p>
+                            J'ai confondu intensité et profondeur, passion et respect. Dans mon désir de 
+                            te rapprocher de moi, j'ai oublié l'essentiel : t'écouter vraiment, respecter 
+                            ton rythme, honorer tes besoins.
+                        </p>
+                        <div class="highlighted-quote">
+                            <blockquote>
+                                "L'amour ne se force pas, il se cultive. Il ne se conquiert pas, il se mérite. 
+                                Il ne se précipite pas, il mûrit."
+                            </blockquote>
+                        </div>
+                        <p>
+                            Mes erreurs ne sont pas des excuses, mais des leçons. Elles m'ont appris que 
+                            l'ego peut parfois se déguiser en amour, que la peur de perdre peut nous faire 
+                            agir exactement de la façon qui nous fait perdre ce qui nous est cher.
+                        </p>
+                        <p class="closing-reflection">
+                            Je les assume pleinement, ces erreurs. Elles font partie de mon apprentissage, 
+                            de ma croissance vers quelqu'un de meilleur.
+                        </p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Mes Apprentissages -->
+            <section class="mobile-book-page" data-page="3" role="region" aria-label="Mes Apprentissages">
+                <div class="page-content">
+                    <div class="page-header">
+                        <h2>Mes Apprentissages</h2>
+                        <div class="page-accent"></div>
+                    </div>
+                    <div class="page-text">
+                        <h3 class="chapter-subtitle">Les leçons du cœur</h3>
+                        <p class="opening-text">
+                            Ces mois de réflexion m'ont enseigné des vérités que je n'avais jamais comprises auparavant. 
+                            La première : que l'amour véritable commence par l'amour de soi, non pas dans l'égoïsme, 
+                            mais dans la capacité à être entier pour pouvoir donner sainement.
+                        </p>
+                        <p>
+                            J'ai appris que la distance physique n'est rien comparée à la distance émotionnelle 
+                            que nous créons par nos propres peurs et nos précipitations. Que parfois, aimer quelqu'un 
+                            signifie accepter de le laisser partir, même si cela nous brise le cœur.
+                        </p>
+                        <div class="highlighted-quote">
+                            <blockquote>
+                                "La paix que tu cherches n'est pas un mur contre moi, mais un jardin où tu peux respirer. 
+                                Et tout jardin a besoin d'espace pour fleurir."
+                            </blockquote>
+                        </div>
+                        <p>
+                            J'ai compris que tes messages occasionnels, ces petites attentions où tu demandes si je mange bien, 
+                            si je prends soin de moi, sont peut-être ta façon de dire que tu tiens encore à moi, même dans la distance. 
+                            Et cela me suffit pour savoir que notre connexion, même transformée, reste réelle.
+                        </p>
+                        <p class="closing-reflection">
+                            J'ai appris la patience. Enfin. Cette vertu qui m'avait tant manqué, je la cultive maintenant 
+                            chaque jour, comme on soigne une plante précieuse.
+                        </p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Ta Paix -->
+            <section class="mobile-book-page" data-page="4" role="region" aria-label="Ta Paix">
+                <div class="page-content">
+                    <div class="page-header">
+                        <h2>Ta Paix</h2>
+                        <div class="page-accent"></div>
+                    </div>
+                    <div class="page-text">
+                        <h3 class="chapter-subtitle">Le plus beau des cadeaux</h3>
+                        <p class="opening-text">
+                            Si je pouvais t'offrir quelque chose aujourd'hui, ce serait la certitude que ta paix 
+                            est sacrée pour moi. Plus sacrée que mes propres désirs, plus importante que mes propres besoins.
+                        </p>
+                        <p>
+                            Je comprends maintenant que quand tu dis chercher ta paix, tu ne fuis pas quelque chose, 
+                            tu cours vers quelque chose de plus grand : ta propre harmonie, ton équilibre, ta sérénité intérieure.
+                        </p>
+                        <div class="highlighted-quote">
+                            <blockquote>
+                                "Que ta paix soit ton royaume, et si un jour je peux y être invité comme un ami respectueux, 
+                                ce sera le plus beau des cadeaux. Sinon, savoir que tu es en paix sera ma propre paix."
+                            </blockquote>
+                        </div>
+                        <p>
+                            Je n'écris pas ces mots pour troubler cette paix que tu as construite. Je les écris pour que tu saches 
+                            que quelqu'un, quelque part, a grandi grâce à toi, a appris grâce à ses erreurs avec toi, 
+                            et qui te respecte assez pour ne plus jamais mettre ses propres besoins avant ton bien-être.
+                        </p>
+                        <p class="closing-reflection">
+                            Ta paix n'est pas un obstacle à surmonter, c'est un trésor à protéger. Et si je peux contribuer 
+                            à cette protection en restant à distance, alors cette distance devient un acte d'amour.
+                        </p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Gratitude -->
+            <section class="mobile-book-page" data-page="5" role="region" aria-label="Gratitude">
+                <div class="page-content">
+                    <div class="page-header">
+                        <h2>Gratitude</h2>
+                        <div class="page-accent"></div>
+                    </div>
+                    <div class="page-text">
+                        <h3 class="chapter-subtitle">Pour tout ce que tu m'as apporté</h3>
+                        <p class="opening-text">
+                            Malgré la douleur, malgré les regrets, malgré cette mélancolie qui m'accompagne parfois, 
+                            je suis profondément reconnaissant pour chaque moment que nous avons partagé.
+                        </p>
+                        <p>
+                            Tu m'as montré des facettes de l'amour que je ne connaissais pas. Tu m'as appris que l'on peut 
+                            être vulnérable sans être faible, que l'on peut aimer sans posséder, que l'on peut espérer sans exiger.
+                        </p>
+                        <div class="highlighted-quote">
+                            <blockquote>
+                                "Même si nos chemins se séparent, même si cette histoire n'a pas la fin que j'avais rêvée, 
+                                elle aura été l'une des plus belles de ma vie."
+                            </blockquote>
+                        </div>
+                       
+                        <p>
+                            Merci pour ta patience avec mes erreurs. Merci pour ta sagesse quand j'étais dans la confusion. 
+                            Merci pour ces moments de grâce que tu continues de m'offrir par tes petites attentions.
+                        </p>
+                        <p class="closing-reflection">
+                            Et merci, surtout, de m'avoir appris ce que signifie vraiment grandir par amour.
+                        </p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Épilogue -->
+            <section class="mobile-book-page" data-page="6" role="region" aria-label="Épilogue">
+                <div class="page-content">
+                    <div class="page-header">
+                        <h2>Épilogue</h2>
+                        <div class="page-accent"></div>
+                    </div>
+                    <div class="page-text">
+                        <p>
+                            Ce livre se termine, mais mon respect et mon affection pour toi 
+                            demeurent intacts. Je comprends que chaque histoire a son propre rythme, 
+                            et je respecte le tien.
+                        </p>
+                        <div class="final-message">
+                            <blockquote>
+                                "L'amour véritable souhaite le bonheur de l'autre, 
+                                même si ce bonheur ne nous inclut pas"
+                            </blockquote>
+                        </div>
+                        <p>
+                            Si ce livre t'a touchée, si mes mots ont trouvé écho en toi, 
+                            alors mon objectif est atteint. Si tu choisis de me répondre, 
+                            je serai là, avec la même maturité et le même respect.
+                        </p>
+
+                        <div class="epilogue-hopes">
+                            <h3>Mes espoirs pour l'avenir</h3>
+                            <p>
+                                J'espère que ce livre t'apporte une forme de paix, de compréhension 
+                                ou de réconfort. J'espère qu'il te montre que l'amour peut prendre 
+                                différentes formes.
+                            </p>
+                            <div class="hope-item">
+                                <h4>Pour toi</h4>
+                                <p>
+                                    Je souhaite que la vie te sourie comme tu le mérites, que tes rêves prennent forme et que cette paix que tu recherches illumine tes journées. Tu resteras toujours quelqu'un de précieux dans mon cœur, quoi que l'avenir nous réserve.
+                                </p>
+                            </div>
+                            <div class="hope-item">
+                                <h4>Pour nous</h4>
+                                <p>
+                                    Si nos chemins se croisent à nouveau, j'espère que ce sera 
+                                    avec plus de maturité, de sagesse et de compréhension. 
+                                    Que nous puissions nous regarder avec bienveillance et respect, 
+                                    reconnaissant le chemin parcouru par chacun.
+                                </p>
+                            </div>
+
+                        </div>
+                        <div class="epilogue-closing">
+                            <h3>Un dernier mot</h3>
+                            <p>
+                                Ce livre est un témoignage d'amour, mais aussi de respect. 
+                                Respect pour ton espace, ton temps, ton rythme. Respect pour 
+                                la personne merveilleuse que tu es et pour le chemin que tu choisis.
+                            </p>
+                            <p>
+                                Je ne sais pas ce que l'avenir nous réserve, mais je sais 
+                                que quoi qu'il arrive, je serai toujours reconnaissant pour 
+                                de t'avoir connue et pour les leçons que tu m'as enseignées.
+                            </p>
+                        </div>
+                        <div class="signature">
+                            <p>Avec tout mon amour et mon respect</p>
+                            <span class="signature-line">Une personne transformée</span>
+                        </div>
+                        <div class="final-note">
+                            <p>
+                                <em>
+                                    "saches que quelque part, quelqu'un pense à toi avec tendresse "
+                                </em>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <!-- Scripts -->
+    <script src="js/animations.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html> 

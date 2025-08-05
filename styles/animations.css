@@ -1,0 +1,920 @@
+/* ===== ANIMATIONS AVANCÉES ===== */
+
+/* ===== TRANSITIONS DE PAGES ===== */
+.book-page {
+    transform-origin: center left;
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    perspective: 1000px;
+    transform-style: preserve-3d;
+}
+
+.book-page.active {
+    transform: translateX(0) rotateY(0deg);
+    opacity: 1;
+    visibility: visible;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.book-page.prev {
+    transform: translateX(-100%) rotateY(-15deg);
+    opacity: 0.3;
+    visibility: hidden;
+    box-shadow: -10px 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.book-page.next {
+    transform: translateX(100%) rotateY(15deg);
+    opacity: 0;
+    visibility: hidden;
+    box-shadow: 10px 0 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Effet de tournage de page 3D réaliste */
+.book-page.turning {
+    transform: translateX(-50%) rotateY(-90deg);
+    transform-origin: right center;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+        -20px 0 40px rgba(0, 0, 0, 0.3),
+        inset -5px 0 10px rgba(0, 0, 0, 0.1);
+    filter: brightness(0.8);
+}
+
+/* Animation de tournage vers la gauche */
+.book-page.turning-left {
+    transform: translateX(-50%) rotateY(-90deg);
+    transform-origin: right center;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+        -20px 0 40px rgba(0, 0, 0, 0.3),
+        inset -5px 0 10px rgba(0, 0, 0, 0.1);
+    filter: brightness(0.8);
+}
+
+/* Animation de tournage vers la droite */
+.book-page.turning-right {
+    transform: translateX(50%) rotateY(90deg);
+    transform-origin: left center;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+        20px 0 40px rgba(0, 0, 0, 0.3),
+        inset 5px 0 10px rgba(0, 0, 0, 0.1);
+    filter: brightness(0.8);
+}
+
+/* Effet de profondeur pour le livre */
+.book-wrapper {
+    perspective: 1200px;
+    transform-style: preserve-3d;
+}
+
+/* Animation d'entrée pour les nouvelles pages */
+.book-page.active .page-content {
+    animation: pageReveal 0.8s ease-out 0.3s both;
+}
+
+@keyframes pageReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ===== EFFETS DE PARALLAX ===== */
+.parallax-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.parallax-layer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    will-change: transform;
+}
+
+/* ===== MICRO-INTERACTIONS ===== */
+
+/* Effet de brillance sur les citations */
+.highlighted-quote,
+.zen-quote,
+.final-message {
+    position: relative;
+    overflow: hidden;
+}
+
+.highlighted-quote::before,
+.zen-quote::before,
+.final-message::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.6s ease;
+}
+
+.highlighted-quote:hover::before,
+.zen-quote:hover::before,
+.final-message:hover::before {
+    left: 100%;
+}
+
+/* Ondulation sur les éléments interactifs */
+.nav-btn,
+.menu-btn,
+.chapter-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-btn::after,
+.menu-btn::after,
+.chapter-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.3s ease, height 0.3s ease;
+}
+
+.nav-btn:active::after,
+.menu-btn:active::after,
+.chapter-btn:active::after {
+    width: 100px;
+    height: 100px;
+}
+
+/* ===== EFFETS D'AMBIANCE ===== */
+
+/* Particules flottantes */
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes floatDown {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(-360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes floatSideways {
+    0% {
+        transform: translateX(-100px) translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(calc(100vw + 100px)) translateY(-50px) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+/* ===== ANIMATIONS DE CHARGEMENT ===== */
+
+/* Animation d'entrée pour la page de couverture */
+.cover-page.active .main-title {
+    animation: slideInFromTop 1s ease-out 0.3s both;
+}
+
+.cover-page.active .subtitle {
+    animation: slideInFromTop 1s ease-out 0.6s both;
+}
+
+.cover-page.active .floating-hearts {
+    animation: slideInFromBottom 1s ease-out 0.9s both;
+}
+
+.cover-page.active .cover-quote {
+    animation: slideInFromBottom 1s ease-out 1.2s both;
+}
+
+@keyframes slideInFromTop {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInFromBottom {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ===== ANIMATIONS DE CONTENU ===== */
+
+/* Révélation progressive du contenu */
+.page-text p {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.page-text p:nth-child(1) { animation-delay: 0.2s; }
+.page-text p:nth-child(2) { animation-delay: 0.4s; }
+.page-text p:nth-child(3) { animation-delay: 0.6s; }
+.page-text p:nth-child(4) { animation-delay: 0.8s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animation des cartes d'apprentissage */
+.learning-card {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: cardSlideIn 0.8s ease-out forwards;
+}
+
+.learning-card:nth-child(1) { animation-delay: 0.3s; }
+.learning-card:nth-child(2) { animation-delay: 0.5s; }
+.learning-card:nth-child(3) { animation-delay: 0.7s; }
+
+@keyframes cardSlideIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animation des éléments de gratitude */
+.gratitude-item {
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: gratitudeSlideIn 0.6s ease-out forwards;
+}
+
+.gratitude-item:nth-child(1) { animation-delay: 0.2s; }
+.gratitude-item:nth-child(2) { animation-delay: 0.4s; }
+.gratitude-item:nth-child(3) { animation-delay: 0.6s; }
+.gratitude-item:nth-child(4) { animation-delay: 0.8s; }
+
+@keyframes gratitudeSlideIn {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+/* ===== EFFETS DE SURVOL ===== */
+
+/* Effet de profondeur sur les cartes */
+.learning-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Effet de pulsation sur les cœurs */
+.heart:hover {
+    animation: heartPulse 0.6s ease-in-out;
+}
+
+@keyframes heartPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.3);
+    }
+
+}
+
+/* Effet de lueur sur les titres */
+.page-header h2:hover {
+    text-shadow: 0 0 10px rgba(212, 165, 165, 0.5);
+    transition: text-shadow 0.3s ease;
+}
+
+/* ===== ANIMATIONS DE NAVIGATION ===== */
+
+/* Animation du bouton de navigation */
+.nav-btn:not(:disabled):hover {
+    transform: scale(1.15);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Animation de la barre de progression */
+.progress-fill {
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Animation du menu des chapitres */
+.chapters-menu {
+    backdrop-filter: blur(0px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.chapters-menu.active {
+    backdrop-filter: blur(5px);
+}
+
+/* ===== EFFETS DE SCROLL ===== */
+
+/* Révélation au scroll */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.reveal-on-scroll.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== ANIMATIONS DE TEXTE ===== */
+
+/* Effet de machine à écrire pour les citations */
+.typewriter {
+    overflow: hidden;
+    border-right: 2px solid var(--color-accent);
+    white-space: nowrap;
+    animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: var(--color-accent); }
+}
+
+/* ===== EFFETS DE LUMIÈRE ===== */
+
+/* Effet de lueur dorée */
+.golden-glow {
+    position: relative;
+}
+
+.golden-glow::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: var(--gradient-secondary);
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.golden-glow:hover::after {
+    opacity: 0.3;
+}
+
+/* ===== ANIMATIONS DE CHARGEMENT ===== */
+
+/* Spinner de chargement */
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(212, 165, 165, 0.3);
+    border-top: 3px solid var(--color-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ===== EFFETS DE TRANSITION ===== */
+
+/* Transition de page avec effet de rideau */
+.page-transition {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-primary);
+    z-index: 9999;
+    transform: translateX(-100%);
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.page-transition.active {
+    transform: translateX(0);
+}
+
+/* ===== ANIMATIONS RESPONSIVES ===== */
+
+@media (max-width: 768px) {
+    /* Réduire les animations sur mobile pour la performance */
+    .book-page {
+        transition: all 0.4s ease;
+    }
+    
+    .learning-card:hover {
+        transform: translateY(-4px) scale(1.01);
+    }
+    
+    .nav-btn:hover {
+        transform: scale(1.05);
+    }
+}
+
+/* ===== EFFETS DE PERFORMANCE ===== */
+
+/* Optimisation des animations avec will-change */
+.book-page,
+.nav-btn,
+.learning-card,
+.gratitude-item {
+    will-change: transform, opacity;
+}
+
+/* Réduction des animations pour les utilisateurs qui préfèrent moins de mouvement */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .particle {
+        animation: none;
+    }
+    
+    .heart {
+        animation: none;
+    }
+    
+    .main-title {
+        animation: none;
+    }
+}
+
+/* ===== EFFETS DE FOCUS POUR L'ACCESSIBILITÉ ===== */
+
+.nav-btn:focus,
+.menu-btn:focus,
+.chapter-btn:focus {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* ===== ANIMATIONS DE FINALISATION ===== */
+
+/* Effet de fin de lecture */
+.book-page.final-page {
+    animation: finalPageGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes finalPageGlow {
+    from {
+        box-shadow: var(--shadow-book);
+    }
+    to {
+        box-shadow: 0 20px 60px rgba(244, 208, 63, 0.3);
+    }
+}
+
+/* Animation de la signature */
+.signature-line {
+    animation: signatureWrite 2s ease-out 0.5s both;
+}
+
+@keyframes signatureWrite {
+    from {
+        width: 0;
+        overflow: hidden;
+    }
+    to {
+        width: 100%;
+    }
+} 
+
+/* ===== ANIMATIONS MOBILE OPTIMISÉES ===== */
+
+/* ===== ANIMATIONS DE BASE ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(var(--rotation, 0deg));
+    }
+    50% {
+        transform: translateY(-10px) rotate(var(--rotation, 0deg));
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200px 0;
+    }
+    100% {
+        background-position: calc(200px + 100%) 0;
+    }
+}
+
+/* ===== ANIMATIONS DES PAGES ===== */
+.mobile-book-page {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-book-page.active {
+    animation: slideInFromRight 0.4s ease-out;
+}
+
+.mobile-book-page.prev {
+    animation: slideInFromLeft 0.4s ease-out;
+}
+
+/* ===== ANIMATIONS DU CONTENU ===== */
+.page-text p,
+.highlighted-quote,
+.closing-reflection,
+.closing-thought {
+    animation: fadeIn 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+.page-text p:nth-child(1) { animation-delay: 0.1s; }
+.page-text p:nth-child(2) { animation-delay: 0.2s; }
+.page-text p:nth-child(3) { animation-delay: 0.3s; }
+.highlighted-quote { animation-delay: 0.4s; }
+.page-text p:nth-child(5) { animation-delay: 0.5s; }
+.closing-reflection,
+.closing-thought { animation-delay: 0.6s; }
+
+/* ===== ANIMATIONS DE LA NAVIGATION ===== */
+.mobile-navigation {
+    animation: slideInFromBottom 0.5s ease-out;
+}
+
+@keyframes slideInFromBottom {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.nav-btn,
+.menu-btn {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-btn:hover,
+.menu-btn:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-medium);
+}
+
+.nav-btn:active,
+.menu-btn:active {
+    transform: scale(0.95);
+    transition: all 0.1s ease;
+}
+
+/* ===== ANIMATIONS DU MENU ===== */
+.mobile-chapters-menu {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.menu-content {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-chapters-menu.active .menu-content {
+    animation: slideInFromBottom 0.4s ease-out;
+}
+
+.chapter-btn {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.chapter-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.chapter-btn:hover::before {
+    left: 100%;
+}
+
+.chapter-btn:hover {
+    transform: translateX(10px);
+    box-shadow: var(--shadow-medium);
+}
+
+.chapter-btn:active {
+    transform: translateX(5px) scale(0.98);
+}
+
+/* ===== ANIMATIONS DES CŒURS ===== */
+.heart {
+    animation: float 3s ease-in-out infinite;
+}
+
+.heart:nth-child(1) {
+    animation-delay: 0s;
+    --rotation: -5deg;
+}
+
+.heart:nth-child(2) {
+    animation-delay: 1s;
+    --rotation: 0deg;
+}
+
+.heart:nth-child(3) {
+    animation-delay: 2s;
+    --rotation: 5deg;
+}
+
+/* ===== ANIMATIONS DE LA BARRE DE PROGRESSION ===== */
+.progress-fill {
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== ANIMATIONS DES CITATIONS ===== */
+.highlighted-quote,
+.final-message {
+    position: relative;
+    overflow: hidden;
+}
+
+.highlighted-quote::before,
+.final-message::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(244, 208, 63, 0.1), transparent);
+    animation: shimmer 2s ease-in-out infinite;
+}
+
+/* ===== ANIMATIONS DE CHARGEMENT ===== */
+@keyframes loadingPulse {
+    0%, 100% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.loading {
+    animation: loadingPulse 1.5s ease-in-out infinite;
+}
+
+/* ===== ANIMATIONS DE FOCUS ===== */
+.nav-btn:focus,
+.menu-btn:focus,
+.chapter-btn:focus {
+    animation: pulse 0.3s ease-out;
+}
+
+/* ===== ANIMATIONS DE TRANSITION DE PAGE ===== */
+.page-transition {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--color-paper);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.page-transition.hiding {
+    animation: fadeOut 0.3s ease-in forwards;
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+/* ===== ANIMATIONS DES PARTICULES ===== */
+.particle {
+    animation: float 10s ease-in-out infinite;
+}
+
+.particle:nth-child(odd) {
+    animation-duration: 12s;
+    animation-delay: 0s;
+}
+
+.particle:nth-child(even) {
+    animation-duration: 8s;
+    animation-delay: 2s;
+}
+
+/* ===== ANIMATIONS RESPONSIVES ===== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ===== ANIMATIONS POUR LES ÉCRANS TACTILES ===== */
+@media (hover: none) and (pointer: coarse) {
+    .nav-btn:hover,
+    .menu-btn:hover,
+    .chapter-btn:hover {
+        transform: none;
+    }
+    
+    .nav-btn:active,
+    .menu-btn:active,
+    .chapter-btn:active {
+        transform: scale(0.95);
+        transition: all 0.1s ease;
+    }
+}
+
+/* ===== ANIMATIONS DE PERFORMANCE ===== */
+.mobile-book-page {
+    will-change: transform, opacity;
+}
+
+.nav-btn,
+.menu-btn,
+.chapter-btn {
+    will-change: transform;
+}
+
+/* ===== ANIMATIONS D'ACCESSIBILITÉ ===== */
+@media (prefers-reduced-motion: reduce) {
+    .mobile-book-page {
+        transition: none;
+    }
+    
+    .page-text p,
+    .highlighted-quote,
+    .closing-reflection,
+    .closing-thought {
+        animation: none;
+        opacity: 1;
+    }
+    
+    .heart {
+        animation: none;
+    }
+}
+
+/* ===== ANIMATIONS DE DÉMARRAGE ===== */
+.mobile-book-container {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.mobile-navigation {
+    animation: slideInFromBottom 0.6s ease-out 0.2s both;
+}
+
+/* ===== ANIMATIONS DE FIN ===== */
+.final-note {
+    animation: fadeIn 0.8s ease-out 0.5s both;
+    opacity: 0;
+}
+
+.signature {
+    animation: fadeIn 0.8s ease-out 0.7s both;
+    opacity: 0;
+} 
